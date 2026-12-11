@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFC Masterclass – Inscription à la formation nationale gratuite</title>
+<style>
+:root{
+  --indigo:#3f2f86;
+  --indigo-d:#241a63;
+  --crimson:#d41f4d;
+  --plum:#8c1a7a;
+  --gold:#f3b62b;
+  --ink:#241a4a;
+  --muted:#6d658a;
+  --line:#e4dfef;
+  --surface:#ffffff;
+}
+
+*{box-sizing:border-box}
+
+html{background:var(--indigo-d);scroll-behavior:smooth}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  color:var(--ink);
+  line-height:1.55;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212,31,77,.28) 0%, transparent 48%),
+    radial-gradient(circle at 85% 20%, rgba(140,26,122,.32) 0%, transparent 42%),
+    linear-gradient(165deg, #1b124d 0%, #241a63 32%, #3f2f86 68%, #5e1d73 100%) fixed;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size:28px 28px;
+  pointer-events:none;
+  z-index:0;
+}
+
+.hero,main,footer{position:relative;z-index:1}
+
+/* En-tête */
+.hero{text-align:center;color:#fff;padding:38px 18px 108px}
+
+.logo{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:#fff;
+  border-radius:18px;
+  padding:12px 26px;
+  box-shadow:0 14px 30px rgba(12,7,42,.35), 0 4px 0 rgba(226,220,242,.9);
+}
+.logo img{display:block;width:min(280px,68vw);height:auto}
+
+.badge{
+  display:inline-block;
+  margin:24px 0 10px;
+  background:linear-gradient(180deg, #fbd05c 0%, var(--gold) 100%);
+  color:var(--indigo-d);
+  font-weight:800;
+  padding:7px 20px;
+  border-radius:999px;
+  font-size:.86rem;
+  letter-spacing:.02em;
+  box-shadow:0 6px 16px rgba(0,0,0,.22), 0 3px 0 #c68e12;
+}
+
+.hero h1{
+  margin:6px 0 8px;
+  font-size:clamp(2.6rem,8vw,4.6rem);
+  line-height:1.15;
+  direction:rtl;
+  font-weight:800;
+  text-shadow:0 4px 18px rgba(15,8,50,.45);
+}
+.hero .sub{margin:0;font-size:1.02rem;color:rgba(255,255,255,.88)}
+
+/* Conteneur principal */
+main{max-width:740px;margin:-74px auto 40px;padding:0 18px}
+
+/* Citation */
+.quote{
+  background:rgba(255,255,255,.11);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.22);
+  border-top-color:rgba(255,255,255,.38);
+  color:#fff;
+  border-radius:16px;
+  padding:15px 20px;
+  margin-bottom:22px;
+  box-shadow:0 12px 28px rgba(14,8,48,.22);
+}
+.quote p{margin:0 0 4px;font-weight:600;font-size:.93rem}
+.quote small{color:rgba(255,255,255,.85);font-size:.83rem}
+.quote .stars{color:var(--gold);letter-spacing:2px;margin-left:6px}
+
+/* Carte formulaire */
+form{
+  position:relative;
+  background:linear-gradient(180deg, #ffffff 0%, #f9f8fd 100%);
+  border-radius:24px;
+  padding:clamp(26px,5vw,42px);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:
+    0 7px 0 #dcd5ee,
+    0 24px 48px rgba(14,8,48,.42),
+    0 45px 90px rgba(14,8,48,.28),
+    inset 0 2px 0 #ffffff;
+  overflow:hidden;
+}
+form::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:6px;
+  background:linear-gradient(90deg, var(--crimson), var(--plum), var(--indigo), var(--gold));
+}
+
+form h2{margin:0;color:var(--indigo-d);font-size:1.72rem;font-weight:800;letter-spacing:-.02em}
+form h2::after{
+  content:"";
+  display:block;
+  width:46px;
+  height:4px;
+  border-radius:4px;
+  margin-top:10px;
+  background:linear-gradient(90deg, var(--crimson), var(--plum));
+}
+.form-intro{margin:10px 0 0;color:var(--muted);font-size:.92rem}
+
+/* Titres de sections */
+.grp{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:.98rem;
+  margin:30px 0 16px;
+  color:var(--indigo-d);
+  font-weight:750;
+  padding-bottom:8px;
+  border-bottom:1px solid #ece8f6;
+}
+.grp::before{
+  content:"";
+  width:5px;
+  flex:0 0 5px;
+  height:20px;
+  border-radius:4px;
+  background:linear-gradient(180deg, var(--crimson), var(--indigo));
+}
+
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px;min-width:0}
+
+label{display:block;font-weight:650;margin-bottom:7px;font-size:.89rem;color:#31255b}
+
+input,select,textarea{
+  width:100%;
+  min-height:48px;
+  padding:11px 14px;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  font:inherit;
+  font-size:.94rem;
+  background:#f7f5fc;
+  color:var(--ink);
+  box-shadow:inset 0 2px 4px rgba(36,26,99,.06), 0 1px 0 #ffffff;
+  transition:all .2s ease;
+}
+input::placeholder,textarea::placeholder{color:#a49cb9}
+input:hover,select:hover,textarea:hover{border-color:#c2b6e2;background:#fbfaff}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--plum);
+  background:#ffffff;
+  transform:translateY(-1px);
+  box-shadow:0 6px 16px rgba(63,47,134,.12), 0 0 0 3px rgba(140,26,122,.14);
+}
+textarea{resize:vertical;min-height:96px}
+.opt{font-weight:450;color:#8c84a2;font-size:.82rem}
+[hidden]{display:none!important}
+
+/* Boutons radio */
+.radios{display:flex;gap:12px}
+.radios label{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  margin:0;
+  padding:12px;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  background:#f7f5fc;
+  font-weight:650;
+  cursor:pointer;
+  box-shadow:0 3px 0 #e4dfef;
+  transition:all .18s ease;
+}
+.radios label:hover{border-color:#c5a4c8;background:#fff;transform:translateY(-1px)}
+.radios input{width:17px;min-height:17px;height:17px;margin:0;box-shadow:none;accent-color:var(--crimson)}
+.radios label:has(input:checked){
+  background:linear-gradient(135deg, var(--crimson), var(--plum));
+  border-color:transparent;
+  color:#fff;
+  transform:translateY(1px);
+  box-shadow:0 2px 0 #661058, 0 6px 14px rgba(140,26,122,.26);
+}
+
+/* Case à cocher */
+.check{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  font-size:.87rem;
+  color:var(--muted);
+  margin:22px 0 22px;
+  padding:14px 16px;
+  background:#f6f4fb;
+  border:1px solid #e8e3f3;
+  border-radius:12px;
+}
+.check input{flex:0 0 auto;width:18px;height:18px;min-height:18px;margin:2px 0 0;box-shadow:none;accent-color:var(--plum)}
+.check label{font-weight:450;margin:0;color:#665e80;line-height:1.45}
+
+/* Bouton principal */
+button{
+  width:100%;
+  min-height:54px;
+  padding:14px 20px;
+  border:0;
+  border-radius:14px;
+  background:linear-gradient(135deg, var(--crimson) 0%, var(--plum) 52%, var(--indigo) 100%);
+  color:#fff;
+  font:inherit;
+  font-size:1.02rem;
+  font-weight:750;
+  letter-spacing:.01em;
+  cursor:pointer;
+  box-shadow:0 5px 0 #1f1454, 0 12px 24px rgba(36,26,99,.32), inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.05);
+  box-shadow:0 7px 0 #1f1454, 0 16px 30px rgba(140,26,122,.36), inset 0 1px 0 rgba(255,255,255,.45);
+}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #1f1454, 0 5px 12px rgba(36,26,99,.28)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.65;cursor:wait;transform:none;box-shadow:none}
+
+/* Messages */
+#msg{margin-top:16px;padding:14px 16px;border-radius:12px;display:none;font-weight:650;font-size:.92rem}
+#msg.ok{display:block;background:#e9f7ef;color:#186335;border:1px solid #bce4cb}
+#msg.ko{display:block;background:#fdebee;color:#9e172f;border:1px solid #f3c4cd}
+
+/* Pied de page */
+footer{text-align:center;padding:4px 16px 38px;color:rgba(255,255,255,.9);font-size:.88rem}
+footer .fl{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:#fff;
+  border-radius:50%;
+  width:74px;
+  height:74px;
+  padding:10px;
+  margin-bottom:10px;
+  box-shadow:0 4px 0 #d6cfe8, 0 12px 26px rgba(10,5,35,.32);
+}
+footer img{width:100%;height:100%;object-fit:contain}
+
+@media(max-width:600px){
+  .hero{padding:28px 16px 96px}
+  .logo{padding:10px 18px;border-radius:15px}
+  main{padding:0 12px;margin-top:-64px}
+  form{padding:24px 18px;border-radius:20px}
+  .row{grid-template-columns:1fr;gap:0}
+}
+@media(max-width:360px){
+  .radios{flex-direction:column}
+  .hero h1{font-size:2.3rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="logo">
+    <img src="logo-masterclass.png" alt="CFC Masterclass – Club Formation des Compétences">
+  </div>
+  <div class="badge">Formation nationale gratuite</div>
+  <h1 lang="ar">تكوّن لتكون</h1>
+  <p class="sub">Réservez votre place en quelques minutes.</p>
+</header>
+
+<main>
+  <div class="quote">
+    <p>Knowledge creates opportunities, and we’re here to guide you through each step of your journey.</p>
+    <small>Club formation des compétences <span class="stars">★★★★★</span></small>
+  </div>
+
+  <form id="f" novalidate>
+    <h2>Mon inscription</h2>
+    <p class="form-intro">Complétez les informations ci-dessous pour réserver votre place.</p>
+
+    <h3 class="grp">Vos informations</h3>
+    <div class="row">
+      <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" required></div>
+      <div class="field"><label for="prenom">Prénom</label><input id="prenom" name="prenom" required></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="naissance">Date de naissance</label><input type="date" id="naissance" name="naissance" required></div>
+      <div class="field"><label for="sexe">Sexe</label>
+        <select id="sexe" name="sexe" required><option value="">Choisir</option><option>Homme</option><option>Femme</option></select></div>
+    </div>
+
+    <h3 class="grp">Contact</h3>
+    <div class="row">
+      <div class="field"><label for="telephone">Téléphone</label><input type="tel" id="telephone" name="telephone" placeholder="0555 12 34 56" pattern="[0-9 +]{9,16}" required></div>
+      <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" required></div>
+    </div>
+
+    <h3 class="grp">Votre profil</h3>
+    <div class="row">
+      <div class="field"><label for="wilaya">Wilaya</label><select id="wilaya" name="wilaya" required><option value="">Choisir</option></select></div>
+      <div class="field"><label for="statut">Situation actuelle</label>
+        <select id="statut" name="statut" required><option value="">Choisir</option><option>Étudiant</option><option>Salarié</option><option>Entrepreneur / indépendant</option><option>En recherche d'emploi</option><option>Autre</option></select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="etudes">Niveau d'études</label>
+        <select id="etudes" name="etudes" required><option value="">Choisir</option><option>Lycée / Bac</option><option>Licence</option><option>Master</option><option>Doctorat</option><option>Formation professionnelle</option><option>Autre</option></select></div>
+      <div class="field"><label for="etablissement">Établissement ou entreprise <span class="opt">(facultatif)</span></label><input id="etablissement" name="etablissement"></div>
+    </div>
+
+    <h3 class="grp">Club</h3>
+    <div class="field">
+      <label>Êtes-vous membre d'un club ?</label>
+      <div class="radios">
+        <label><input type="radio" name="membre" value="Oui" required> Oui</label>
+        <label><input type="radio" name="membre" value="Non"> Non</label>
+      </div>
+    </div>
+    <div class="field" id="clubBox" hidden>
+      <label for="nomclub">Quel club ?</label><input id="nomclub" name="nomclub" placeholder="Nom du club">
+    </div>
+
+    <h3 class="grp">Pour finir</h3>
+    <div class="field"><label for="source">Comment avez-vous connu cette formation ?</label>
+      <select id="source" name="source" required><option value="">Choisir</option><option>Facebook</option><option>Instagram</option><option>LinkedIn</option><option>Un ami / un proche</option><option>Un club</option><option>Autre</option></select></div>
+    <div class="field"><label for="attentes">Qu'attendez-vous de cette formation ? <span class="opt">(facultatif)</span></label><textarea id="attentes" name="attentes" rows="3"></textarea></div>
+
+    <div class="field check">
+      <input type="checkbox" id="accord" required>
+      <label for="accord">J'accepte que mes informations soient utilisées pour l'organisation de cette formation.</label>
+    </div>
+
+    <button type="submit" id="btn">Valider mon inscription</button>
+    <div id="msg" role="status"></div>
+  </form>
+</main>
+
+<footer>
+  <div class="fl"><img src="logo-cfc .png" alt="CFC"></div><br>
+  Club Formation des Compétences
+</footer>
+
+<script>
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbzeIKJ0jWUfLEupDmtSd8iUcVL20r2UoiTJqjke2MAC-pdEuFutVnCIddRD1xN6ALgLJA/exec";
+
+const wilayas="Adrar,Chlef,Laghouat,Oum El Bouaghi,Batna,Béjaïa,Biskra,Béchar,Blida,Bouira,Tamanrasset,Tébessa,Tlemcen,Tiaret,Tizi Ouzou,Alger,Djelfa,Jijel,Sétif,Saïda,Skikda,Sidi Bel Abbès,Annaba,Guelma,Constantine,Médéa,Mostaganem,M'Sila,Mascara,Ouargla,Oran,El Bayadh,Illizi,Bordj Bou Arréridj,Boumerdès,El Tarf,Tindouf,Tissemsilt,El Oued,Khenchela,Souk Ahras,Tipaza,Mila,Aïn Defla,Naâma,Aïn Témouchent,Ghardaïa,Relizane,Timimoun,Bordj Badji Mokhtar,Ouled Djellal,Béni Abbès,In Salah,In Guezzam,Touggourt,Djanet,El M'Ghair,El Meniaa".split(",");
+const sel=document.getElementById("wilaya");
+wilayas.forEach((w,i)=>sel.add(new Option((i+1)+" - "+w,w)));
+
+const f=document.getElementById("f"),msg=document.getElementById("msg"),btn=document.getElementById("btn");
+const box=document.getElementById("clubBox"),nomclub=document.getElementById("nomclub");
+
+function majClub(){
+  const oui=f.membre.value==="Oui";
+  box.hidden=!oui;
+  nomclub.required=oui;
+  if(!oui)nomclub.value="";
+}
+f.querySelectorAll('input[name="membre"]').forEach(r=>r.addEventListener("change",majClub));
+f.addEventListener("reset",()=>setTimeout(majClub));
+
+f.addEventListener("submit",async e=>{
+  e.preventDefault();
+  msg.className="";msg.style.display="none";
+  if(!f.checkValidity()){f.reportValidity();return;}
+  btn.disabled=true;btn.textContent="Envoi en cours...";
+  try{
+    const data=Object.fromEntries(new FormData(f));
+    const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(data)});
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.erreur||"Erreur serveur");
+    msg.textContent="Inscription enregistrée. Merci "+data.prenom+" !";
+    msg.className="ok";
+    f.reset();
+  }catch(err){
+    msg.textContent=err.message||"Erreur de connexion, réessayez.";
+    msg.className="ko";
+  }
+  btn.disabled=false;btn.textContent="Valider mon inscription";
+});
+</script>
+</body>
+</html>
