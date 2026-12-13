@@ -3,417 +3,987 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CFC Masterclass – Inscription à la formation nationale gratuite</title>
+<title>CFC Masterclass – Réservez votre place</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Sora:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --indigo:#3f2f86;
-  --indigo-d:#241a63;
-  --crimson:#d41f4d;
-  --plum:#8c1a7a;
-  --gold:#f3b62b;
-  --ink:#241a4a;
-  --muted:#6d658a;
-  --line:#e4dfef;
-  --surface:#ffffff;
+:root {
+  --bg-deep: #0d0726;
+  --indigo: #3f2f86;
+  --violet: #6b21a8;
+  --crimson: #e11d64;
+  --magenta: #ff2d75;
+  --gold: #ffc83d;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.72);
 }
 
-*{box-sizing:border-box}
-
-html{background:var(--indigo-d);scroll-behavior:smooth}
-
-body{
-  margin:0;
-  min-height:100vh;
-  font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
-  color:var(--ink);
-  line-height:1.55;
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg-deep); scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  overflow-x: hidden;
   background:
-    radial-gradient(circle at 50% 0%, rgba(212,31,77,.28) 0%, transparent 48%),
-    radial-gradient(circle at 85% 20%, rgba(140,26,122,.32) 0%, transparent 42%),
-    linear-gradient(165deg, #1b124d 0%, #241a63 32%, #3f2f86 68%, #5e1d73 100%) fixed;
+    radial-gradient(circle at 15% 15%, rgba(225, 29, 100, 0.32), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(107, 33, 168, 0.42), transparent 50%),
+    radial-gradient(circle at 50% 95%, rgba(255, 200, 61, 0.16), transparent 50%),
+    linear-gradient(145deg, #0d0726 0%, #1d114d 50%, #371259 100%) fixed;
+}
+body.intro-on { overflow: hidden; }
+[hidden] { display: none !important; }
+button { font: inherit; cursor: pointer; border: 0; }
+
+/* ===== ARRIÈRE-PLAN ANIMÉ ===== */
+#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+.scene-shapes { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.orb {
+  position: absolute; border-radius: 50%; filter: blur(65px); opacity: 0.55;
+  animation: floatOrb 16s ease-in-out infinite alternate;
+}
+.orb-1 { width: 380px; height: 380px; background: var(--crimson); top: -80px; left: -100px; }
+.orb-2 { width: 440px; height: 440px; background: var(--violet); bottom: -120px; right: -100px; animation-delay: -5s; }
+.orb-3 { width: 260px; height: 260px; background: var(--gold); top: 45%; left: 60%; opacity: 0.2; animation-delay: -9s; }
+
+.geo {
+  position: absolute; border: 1.5px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(4px);
+  animation: spinFloat 22s linear infinite;
+}
+.geo-1 {
+  width: 90px; height: 90px; border-radius: 22px; top: 14%; right: 12%;
+  background: linear-gradient(135deg, rgba(255,45,117,0.18), transparent);
+}
+.geo-2 {
+  width: 65px; height: 65px; border-radius: 50%; bottom: 18%; left: 10%;
+  border-color: rgba(255, 200, 61, 0.35);
+  box-shadow: 0 0 25px rgba(255, 200, 61, 0.15);
+  animation-duration: 18s; animation-direction: reverse;
+}
+.geo-3 {
+  width: 110px; height: 110px; border-radius: 28px; bottom: 12%; right: 18%;
+  border-color: rgba(225, 29, 100, 0.28);
+  animation-duration: 28s;
 }
 
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  background-image:radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
-  background-size:28px 28px;
-  pointer-events:none;
-  z-index:0;
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(45px, -40px) scale(1.12); }
+}
+@keyframes spinFloat {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-22px) rotate(180deg); }
+  100% { transform: translateY(0) rotate(360deg); }
 }
 
-.hero,main,footer{position:relative;z-index:1}
-
-/* En-tête */
-.hero{text-align:center;color:#fff;padding:38px 18px 108px}
-
-.logo{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  background:#fff;
-  border-radius:18px;
-  padding:12px 26px;
-  box-shadow:0 14px 30px rgba(12,7,42,.35), 0 4px 0 rgba(226,220,242,.9);
+/* ===== ÉCRAN D'INTRODUCTION ===== */
+#intro {
+  position: fixed; inset: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 24px; overflow-y: auto;
+  transition: opacity 0.8s cubic-bezier(.4,0,.2,1), transform 0.8s cubic-bezier(.4,0,.2,1), visibility 0.8s;
 }
-.logo img{display:block;width:min(280px,68vw);height:auto}
+#intro.leave { opacity: 0; transform: scale(1.08) translateY(-20px); visibility: hidden; pointer-events: none; }
 
-.badge{
-  display:inline-block;
-  margin:24px 0 10px;
-  background:linear-gradient(180deg, #fbd05c 0%, var(--gold) 100%);
-  color:var(--indigo-d);
-  font-weight:800;
-  padding:7px 20px;
-  border-radius:999px;
-  font-size:.86rem;
-  letter-spacing:.02em;
-  box-shadow:0 6px 16px rgba(0,0,0,.22), 0 3px 0 #c68e12;
+.stage { width: 100%; max-width: 660px; margin: auto; position: relative; z-index: 2; }
+
+.logo-wrap {
+  position: relative; display: inline-block;
+  transform: translateY(14vh) scale(1.18);
+  transition: transform 1s cubic-bezier(.22, 1, .36, 1);
+}
+#intro.ready .logo-wrap { transform: translateY(0) scale(1); }
+
+.logo-glow {
+  position: absolute; inset: -25%;
+  background: radial-gradient(circle, rgba(255, 45, 117, 0.45), rgba(255, 200, 61, 0.2) 50%, transparent 72%);
+  filter: blur(28px); z-index: -1;
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.7; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.08); }
 }
 
-.hero h1{
-  margin:6px 0 8px;
-  font-size:clamp(2.6rem,8vw,4.6rem);
-  line-height:1.15;
-  direction:rtl;
-  font-weight:800;
-  text-shadow:0 4px 18px rgba(15,8,50,.45);
+.logo-box img {
+  width: min(350px, 80vw); height: auto; display: block;
+  animation: logoEntrance 1s cubic-bezier(.2, 1.3, .4, 1) both, floatLogo 5s ease-in-out 1.2s infinite;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.45));
 }
-.hero .sub{margin:0;font-size:1.02rem;color:rgba(255,255,255,.88)}
-
-/* Conteneur principal */
-main{max-width:740px;margin:-74px auto 40px;padding:0 18px}
-
-/* Citation */
-.quote{
-  background:rgba(255,255,255,.11);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,.22);
-  border-top-color:rgba(255,255,255,.38);
-  color:#fff;
-  border-radius:16px;
-  padding:15px 20px;
-  margin-bottom:22px;
-  box-shadow:0 12px 28px rgba(14,8,48,.22);
+@keyframes logoEntrance {
+  0% { opacity: 0; transform: scale(0.4) translateY(20px); filter: blur(10px); }
+  100% { opacity: 1; transform: none; filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.45)); }
 }
-.quote p{margin:0 0 4px;font-weight:600;font-size:.93rem}
-.quote small{color:rgba(255,255,255,.85);font-size:.83rem}
-.quote .stars{color:var(--gold);letter-spacing:2px;margin-left:6px}
+@keyframes floatLogo {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
 
-/* Carte formulaire */
-form{
-  position:relative;
-  background:linear-gradient(180deg, #ffffff 0%, #f9f8fd 100%);
-  border-radius:24px;
-  padding:clamp(26px,5vw,42px);
-  border:1px solid rgba(255,255,255,.9);
+.shockwave {
+  position: absolute; left: 50%; top: 50%; width: 100px; height: 100px;
+  margin: -50px 0 0 -50px; border-radius: 50%;
+  border: 2px solid var(--gold); opacity: 0; pointer-events: none;
+  animation: wave 2.2s cubic-bezier(.1, .8, .3, 1) 0.3s both;
+}
+.shockwave:nth-child(2) { animation-delay: 0.6s; border-color: var(--magenta); }
+@keyframes wave {
+  0% { opacity: 0.85; transform: scale(0.4); }
+  100% { opacity: 0; transform: scale(7.5); }
+}
+
+.reveal {
+  opacity: 0; transform: translateY(26px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.22, 1, .36, 1);
+}
+#intro.ready .reveal { opacity: 1; transform: none; }
+
+.event-pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin: 22px 0 8px; padding: 8px 22px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 200, 61, 0.45);
+  backdrop-filter: blur(12px);
+  font-size: 0.88rem; font-weight: 600; color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.event-pill .dot {
+  width: 9px; height: 9px; border-radius: 50%; background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+  animation: blink 1.5s infinite;
+}
+.event-pill strong { color: var(--gold); font-weight: 700; }
+@keyframes blink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.75); } }
+
+h1.ar {
+  font-family: 'Cairo', sans-serif; direction: rtl;
+  font-size: clamp(3rem, 11vw, 5.2rem); font-weight: 900; line-height: 1.15;
+  margin: 4px 0 6px;
+  background: linear-gradient(90deg, #ffffff 0%, var(--gold) 45%, #ff85b3 75%, #ffffff 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmerText 4.5s linear infinite;
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.45));
+}
+@keyframes shimmerText { to { background-position: 220% center; } }
+
+.sub { color: var(--muted); font-size: 1rem; margin-bottom: 26px; letter-spacing: 0.02em; }
+
+/* COMPTE À REBOURS */
+.count {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: clamp(10px, 2.5vw, 20px); max-width: 540px; margin: 22px auto 34px;
+}
+.ring { position: relative; aspect-ratio: 1; transition: transform 0.3s ease; }
+.ring:hover { transform: translateY(-5px) scale(1.04); }
+.ring .disc {
+  position: absolute; inset: 8%; border-radius: 50%;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03));
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.ring svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 0 8px rgba(255, 45, 117, 0.55));
+}
+.ring .tr { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 3; }
+.ring .pg {
+  fill: none; stroke: url(#gr); stroke-width: 4.5; stroke-linecap: round;
+  stroke-dasharray: 276.46; stroke-dashoffset: 276.46;
+  transition: stroke-dashoffset 0.8s cubic-bezier(.4, 0, .2, 1);
+}
+.ring .in {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.ring b {
+  font-size: clamp(1.5rem, 6.5vw, 2.5rem); font-weight: 800; line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+.ring b.flip { animation: flipNum 0.38s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes flipNum {
+  0% { transform: translateY(-8px) scale(1.18); opacity: 0.3; }
+  100% { transform: none; opacity: 1; }
+}
+.ring span {
+  margin-top: 5px; font-size: clamp(0.55rem, 2vw, 0.68rem);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold); font-weight: 700;
+}
+.live {
+  display: none; font-size: 1.8rem; font-weight: 800; color: var(--gold);
+  margin-bottom: 28px; text-shadow: 0 0 20px rgba(255, 200, 61, 0.5);
+}
+
+/* BOUTON CTA */
+.btn-cta {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-width: 270px; padding: 18px 42px; border-radius: 999px;
+  font-size: 1.08rem; font-weight: 700; color: #fff; letter-spacing: 0.02em;
+  background: linear-gradient(135deg, var(--magenta) 0%, var(--crimson) 50%, var(--violet) 100%);
+  box-shadow: 0 10px 30px rgba(225, 29, 100, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 0.25s cubic-bezier(.2, 1.4, .4, 1), box-shadow 0.25s ease;
+}
+.btn-cta::before {
+  content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-22deg);
+  animation: sweepBtn 3s ease-in-out infinite;
+}
+@keyframes sweepBtn { 0% { left: -80%; } 45%, 100% { left: 140%; } }
+.btn-cta:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 16px 38px rgba(255, 45, 117, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.btn-cta:active { transform: translateY(1px) scale(0.99); }
+.btn-cta svg { width: 20px; height: 20px; transition: transform 0.25s ease; }
+.btn-cta:hover svg { transform: translateX(5px); }
+
+/* ===== PAGE FORMULAIRE ===== */
+#page {
+  position: relative; z-index: 2;
+  opacity: 0; visibility: hidden; transform: translateY(30px);
+  transition: opacity 0.7s ease 0.15s, transform 0.7s cubic-bezier(.22, 1, .36, 1) 0.15s, visibility 0.7s;
+  padding: 24px 16px 48px;
+}
+#page.show { opacity: 1; visibility: visible; transform: none; }
+
+.wrap { max-width: 660px; margin: 0 auto; perspective: 1400px; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 18px;
+}
+.topbar img { width: 145px; height: auto; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.4)); }
+.btn-back {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  color: #fff; font-size: 0.85rem; font-weight: 600;
+  padding: 9px 18px; border-radius: 999px;
+  transition: all 0.25s ease;
+}
+.btn-back:hover { background: rgba(255, 255, 255, 0.2); transform: translateX(-3px); }
+
+.banner-info {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  background: linear-gradient(90deg, rgba(225, 29, 100, 0.22), rgba(107, 33, 168, 0.25));
+  border: 1px solid rgba(255, 200, 61, 0.3);
+  border-radius: 16px; padding: 12px 18px; margin-bottom: 20px;
+  backdrop-filter: blur(12px);
+}
+.banner-info p { font-size: 0.85rem; color: rgba(255, 255, 255, 0.92); }
+.banner-date {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255, 200, 61, 0.16); color: var(--gold);
+  font-weight: 700; font-size: 0.82rem; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid rgba(255, 200, 61, 0.35);
+}
+
+/* CARTE FORMULAIRE 3D */
+.form-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(35, 22, 84, 0.72), rgba(18, 10, 48, 0.82));
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-top-color: rgba(255, 255, 255, 0.42);
+  border-radius: 28px;
+  padding: clamp(24px, 5vw, 40px);
   box-shadow:
-    0 7px 0 #dcd5ee,
-    0 24px 48px rgba(14,8,48,.42),
-    0 45px 90px rgba(14,8,48,.28),
-    inset 0 2px 0 #ffffff;
-  overflow:hidden;
-}
-form::before{
-  content:"";
-  position:absolute;
-  top:0;left:0;right:0;
-  height:6px;
-  background:linear-gradient(90deg, var(--crimson), var(--plum), var(--indigo), var(--gold));
+    0 32px 80px rgba(4, 2, 20, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+  overflow: hidden;
 }
 
-form h2{margin:0;color:var(--indigo-d);font-size:1.72rem;font-weight:800;letter-spacing:-.02em}
-form h2::after{
-  content:"";
-  display:block;
-  width:46px;
-  height:4px;
-  border-radius:4px;
-  margin-top:10px;
-  background:linear-gradient(90deg, var(--crimson), var(--plum));
+.card-glare {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.14), transparent 55%);
+  opacity: 0; transition: opacity 0.3s ease;
 }
-.form-intro{margin:10px 0 0;color:var(--muted);font-size:.92rem}
+.form-card:hover .card-glare { opacity: 1; }
 
-/* Titres de sections */
-.grp{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:.98rem;
-  margin:30px 0 16px;
-  color:var(--indigo-d);
-  font-weight:750;
-  padding-bottom:8px;
-  border-bottom:1px solid #ece8f6;
-}
-.grp::before{
-  content:"";
-  width:5px;
-  flex:0 0 5px;
-  height:20px;
-  border-radius:4px;
-  background:linear-gradient(180deg, var(--crimson), var(--indigo));
+.form-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, var(--magenta), var(--violet), var(--gold), var(--magenta));
+  background-size: 200% auto;
+  animation: shimmerText 5s linear infinite;
 }
 
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{margin-bottom:16px;min-width:0}
+.form-head { position: relative; z-index: 2; margin-bottom: 24px; }
+.form-head h2 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.01em; }
+.form-head p { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
 
-label{display:block;font-weight:650;margin-bottom:7px;font-size:.89rem;color:#31255b}
+/* SECTIONS VISUELLES DU FORMULAIRE UNIQUE */
+.form-section {
+  position: relative; z-index: 2;
+  margin-bottom: 26px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.22, 1, .36, 1);
+}
+#page.show .form-section { opacity: 1; transform: none; }
+#page.show .form-section:nth-of-type(1) { transition-delay: 0.15s; }
+#page.show .form-section:nth-of-type(2) { transition-delay: 0.28s; }
+#page.show .form-section:nth-of-type(3) { transition-delay: 0.4s; border-bottom: 0; margin-bottom: 10px; }
 
-input,select,textarea{
-  width:100%;
-  min-height:48px;
-  padding:11px 14px;
-  border:1.5px solid var(--line);
-  border-radius:12px;
-  font:inherit;
-  font-size:.94rem;
-  background:#f7f5fc;
-  color:var(--ink);
-  box-shadow:inset 0 2px 4px rgba(36,26,99,.06), 0 1px 0 #ffffff;
-  transition:all .2s ease;
+.sec-title {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--gold); margin-bottom: 16px;
 }
-input::placeholder,textarea::placeholder{color:#a49cb9}
-input:hover,select:hover,textarea:hover{border-color:#c2b6e2;background:#fbfaff}
-input:focus,select:focus,textarea:focus{
-  outline:none;
-  border-color:var(--plum);
-  background:#ffffff;
-  transform:translateY(-1px);
-  box-shadow:0 6px 16px rgba(63,47,134,.12), 0 0 0 3px rgba(140,26,122,.14);
-}
-textarea{resize:vertical;min-height:96px}
-.opt{font-weight:450;color:#8c84a2;font-size:.82rem}
-[hidden]{display:none!important}
-
-/* Boutons radio */
-.radios{display:flex;gap:12px}
-.radios label{
-  flex:1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  margin:0;
-  padding:12px;
-  border:1.5px solid var(--line);
-  border-radius:12px;
-  background:#f7f5fc;
-  font-weight:650;
-  cursor:pointer;
-  box-shadow:0 3px 0 #e4dfef;
-  transition:all .18s ease;
-}
-.radios label:hover{border-color:#c5a4c8;background:#fff;transform:translateY(-1px)}
-.radios input{width:17px;min-height:17px;height:17px;margin:0;box-shadow:none;accent-color:var(--crimson)}
-.radios label:has(input:checked){
-  background:linear-gradient(135deg, var(--crimson), var(--plum));
-  border-color:transparent;
-  color:#fff;
-  transform:translateY(1px);
-  box-shadow:0 2px 0 #661058, 0 6px 14px rgba(140,26,122,.26);
+.sec-title::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--magenta); box-shadow: 0 0 10px var(--magenta);
 }
 
-/* Case à cocher */
-.check{
-  display:flex;
-  gap:12px;
-  align-items:flex-start;
-  font-size:.87rem;
-  color:var(--muted);
-  margin:22px 0 22px;
-  padding:14px 16px;
-  background:#f6f4fb;
-  border:1px solid #e8e3f3;
-  border-radius:12px;
-}
-.check input{flex:0 0 auto;width:18px;height:18px;min-height:18px;margin:2px 0 0;box-shadow:none;accent-color:var(--plum)}
-.check label{font-weight:450;margin:0;color:#665e80;line-height:1.45}
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { margin-bottom: 18px; position: relative; }
 
-/* Bouton principal */
-button{
-  width:100%;
-  min-height:54px;
-  padding:14px 20px;
-  border:0;
-  border-radius:14px;
-  background:linear-gradient(135deg, var(--crimson) 0%, var(--plum) 52%, var(--indigo) 100%);
-  color:#fff;
-  font:inherit;
-  font-size:1.02rem;
-  font-weight:750;
-  letter-spacing:.01em;
-  cursor:pointer;
-  box-shadow:0 5px 0 #1f1454, 0 12px 24px rgba(36,26,99,.32), inset 0 1px 0 rgba(255,255,255,.35);
-  transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+.field label {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 0.85rem; font-weight: 600; color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 7px; transition: color 0.2s;
 }
-button:hover{
-  transform:translateY(-2px);
-  filter:brightness(1.05);
-  box-shadow:0 7px 0 #1f1454, 0 16px 30px rgba(140,26,122,.36), inset 0 1px 0 rgba(255,255,255,.45);
-}
-button:active{transform:translateY(3px);box-shadow:0 2px 0 #1f1454, 0 5px 12px rgba(36,26,99,.28)}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-button:disabled{opacity:.65;cursor:wait;transform:none;box-shadow:none}
+.field:focus-within label { color: var(--gold); }
+.opt { font-weight: 400; font-size: 0.78rem; color: rgba(255, 255, 255, 0.5); }
 
-/* Messages */
-#msg{margin-top:16px;padding:14px 16px;border-radius:12px;display:none;font-weight:650;font-size:.92rem}
-#msg.ok{display:block;background:#e9f7ef;color:#186335;border:1px solid #bce4cb}
-#msg.ko{display:block;background:#fdebee;color:#9e172f;border:1px solid #f3c4cd}
+input, select, textarea {
+  width: 100%; min-height: 50px; padding: 12px 16px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff; font: inherit; font-size: 0.94rem;
+  transition: all 0.25s cubic-bezier(.22, 1, .36, 1);
+}
+input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, 0.4); }
+input:hover, select:hover, textarea:hover {
+  border-color: rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.11);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 4px rgba(255, 200, 61, 0.18), 0 8px 20px rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
+}
+select option { background: #1e1252; color: #fff; }
+input[type="date"] { color-scheme: dark; }
+textarea { resize: vertical; min-height: 92px; }
 
-/* Pied de page */
-footer{text-align:center;padding:4px 16px 38px;color:rgba(255,255,255,.9);font-size:.88rem}
-footer .fl{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  background:#fff;
-  border-radius:50%;
-  width:74px;
-  height:74px;
-  padding:10px;
-  margin-bottom:10px;
-  box-shadow:0 4px 0 #d6cfe8, 0 12px 26px rgba(10,5,35,.32);
+.shake { animation: shakeAnim 0.4s ease; border-color: var(--magenta) !important; }
+@keyframes shakeAnim {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
 }
-footer img{width:100%;height:100%;object-fit:contain}
 
-@media(max-width:600px){
-  .hero{padding:28px 16px 96px}
-  .logo{padding:10px 18px;border-radius:15px}
-  main{padding:0 12px;margin-top:-64px}
-  form{padding:24px 18px;border-radius:20px}
-  .row{grid-template-columns:1fr;gap:0}
+/* BOUTONS RADIO STYLISÉS */
+.radios { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.radios label {
+  margin: 0; min-height: 50px; padding: 12px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  justify-content: center; font-weight: 700; cursor: pointer;
+  transition: all 0.25s cubic-bezier(.2, 1.4, .4, 1);
 }
-@media(max-width:360px){
-  .radios{flex-direction:column}
-  .hero h1{font-size:2.3rem}
+.radios label:hover { border-color: rgba(255, 255, 255, 0.35); transform: translateY(-2px); }
+.radios input { width: 17px; height: 17px; min-height: 17px; accent-color: var(--gold); }
+.radios label:has(input:checked) {
+  background: linear-gradient(135deg, var(--magenta), var(--violet));
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(225, 29, 100, 0.4);
+  transform: translateY(-2px);
 }
-@media(prefers-reduced-motion:reduce){
-  *{scroll-behavior:auto!important;transition:none!important}
+
+#clubBox:not([hidden]) { animation: fadeSlideDown 0.35s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
 }
+
+/* CHECKBOX */
+.check {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 14px 16px; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: border-color 0.2s;
+}
+.check:hover { border-color: rgba(255, 255, 255, 0.3); }
+.check input { width: 20px; height: 20px; min-height: 20px; margin-top: 2px; flex: none; accent-color: var(--gold); cursor: pointer; }
+.check label { margin: 0; font-weight: 400; font-size: 0.84rem; color: rgba(255, 255, 255, 0.84); cursor: pointer; }
+
+/* BOUTON DE VALIDATION */
+.submit-wrap { margin-top: 24px; position: relative; z-index: 2; }
+.sub-b {
+  position: relative; overflow: hidden;
+  width: 100%; min-height: 56px; border-radius: 16px;
+  font-weight: 700; font-size: 1.04rem; color: #fff;
+  background: linear-gradient(135deg, var(--magenta) 0%, var(--crimson) 50%, var(--violet) 100%);
+  box-shadow: 0 12px 30px rgba(225, 29, 100, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s cubic-bezier(.2, 1.4, .4, 1), box-shadow 0.2s ease;
+}
+.sub-b::before {
+  content: ""; position: absolute; top: 0; left: -80%; width: 45%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: skewX(-22deg);
+  animation: sweepBtn 3.2s ease-in-out infinite;
+}
+.sub-b:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(255, 45, 117, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.sub-b:active { transform: translateY(1px); }
+.sub-b:disabled { opacity: 0.65; cursor: wait; }
+
+/* EFFET RIPPLE */
+.ripple {
+  position: absolute; border-radius: 50%; transform: scale(0);
+  background: rgba(255, 255, 255, 0.38);
+  animation: rippleAnim 0.6s linear;
+  pointer-events: none;
+}
+@keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+
+#msg {
+  display: none; margin-top: 16px; padding: 13px 16px; border-radius: 12px;
+  font-size: 0.88rem; font-weight: 600;
+  background: rgba(225, 29, 100, 0.22); color: #ffd6e4;
+  border: 1px solid rgba(255, 45, 117, 0.5);
+  position: relative; z-index: 2;
+}
+#msg.ko { display: block; animation: fadeSlideDown 0.3s ease; }
+
+footer {
+  text-align: center; padding-top: 30px;
+  color: rgba(255, 255, 255, 0.78); font-size: 0.84rem;
+}
+footer img {
+  width: 82px; height: auto; margin-bottom: 8px;
+  filter: drop-shadow(0 0 16px rgba(255, 45, 117, 0.45));
+  transition: transform 0.3s ease;
+}
+footer img:hover { transform: scale(1.08); }
+
+/* ===== MODALE SUCCÈS ===== */
+#ok {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(10, 5, 32, 0.8); backdrop-filter: blur(10px);
+  opacity: 0; visibility: hidden; transition: 0.4s ease;
+}
+#ok.show { opacity: 1; visibility: visible; }
+
+.okc {
+  position: relative; overflow: hidden;
+  background: linear-gradient(155deg, rgba(44, 28, 105, 0.95), rgba(22, 13, 60, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px; padding: 42px 30px 32px;
+  max-width: 430px; width: 100%; text-align: center;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+  transform: scale(0.75) translateY(20px);
+  transition: transform 0.55s cubic-bezier(.2, 1.35, .35, 1);
+}
+#ok.show .okc { transform: none; }
+.okc::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, #22c55e, var(--gold));
+}
+
+.tb { position: relative; width: 104px; height: 104px; margin: 0 auto 20px; }
+.tb::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: rgba(34, 197, 94, 0.28);
+}
+#ok.show .tb::before { animation: ringPulse 1.4s ease-out 0.25s 2; }
+@keyframes ringPulse { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.85); opacity: 0; } }
+
+.tb svg { position: relative; width: 100%; height: 100%; }
+.tb .c { fill: #22c55e; transform-box: fill-box; transform-origin: center; transform: scale(0); }
+#ok.show .tb .c { animation: popCheck 0.5s cubic-bezier(.2, 1.5, .4, 1) 0.15s forwards; }
+@keyframes popCheck { to { transform: scale(1); } }
+.tb .t {
+  fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 70; stroke-dashoffset: 70;
+}
+#ok.show .tb .t { animation: drawCheck 0.5s ease 0.55s forwards; }
+@keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+.okc h3 { color: #4ade80; font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+.okc p { color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; margin-bottom: 24px; line-height: 1.6; }
+.okc button {
+  width: 100%; min-height: 52px; border-radius: 14px;
+  color: #fff; font-weight: 700; font-size: 1rem;
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  box-shadow: 0 10px 24px rgba(34, 197, 94, 0.35);
+  transition: transform 0.2s;
+}
+.okc button:hover { transform: translateY(-2px); }
+
+.cf {
+  position: absolute; top: -16px; width: 9px; height: 14px; border-radius: 3px;
+  opacity: 0; animation: fall linear forwards;
+}
+@keyframes fall {
+  0% { opacity: 1; transform: translateY(0) rotate(0); }
+  100% { opacity: 0; transform: translateY(520px) rotate(640deg); }
+}
+
+@media (max-width: 560px) {
+  .row { grid-template-columns: 1fr; gap: 0; }
+  .topbar img { width: 112px; }
+  .banner-info { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01s !important; animation-iteration-count: 1 !important; transition-duration: 0.01s !important; }
+}
+
+/* ===== AMÉLIORATIONS VISUELLES ===== */
+:root { --ease: cubic-bezier(.22,1,.36,1); }
+body::after {
+  content:""; position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.form-head h2, .okc h3, .sec-title { font-family:'Sora','Poppins',sans-serif; }
+.event-pill {
+  background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
+  border-color: rgba(255,200,61,.5); letter-spacing:.02em; padding:9px 24px;
+}
+.sub { font-size:1.05rem; line-height:1.65; max-width:470px; margin:0 auto 30px; color:rgba(255,255,255,.8); }
+.ring .disc { background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.22), rgba(255,255,255,.03) 70%); }
+.ring b { font-family:'Sora','Poppins',sans-serif; font-weight:700; }
+.btn-cta, .sub-b { letter-spacing:.01em; }
+.btn-cta { padding:19px 46px; box-shadow:0 12px 34px rgba(225,29,100,.55), 0 0 0 6px rgba(255,45,117,.12), inset 0 1px 0 rgba(255,255,255,.4); }
+.banner-info { background:linear-gradient(100deg, rgba(225,29,100,.2), rgba(107,33,168,.28)); border-radius:18px; }
+.form-card {
+  border-radius:32px; border:1px solid transparent;
+  background:
+    linear-gradient(155deg, rgba(35,22,84,.82), rgba(16,9,44,.9)) padding-box,
+    linear-gradient(140deg, rgba(255,255,255,.5), rgba(255,45,117,.35) 40%, rgba(255,200,61,.3) 70%, rgba(255,255,255,.12)) border-box;
+  box-shadow: 0 40px 90px rgba(4,2,20,.7), 0 0 80px rgba(107,33,168,.25);
+}
+.form-head h2 { font-size:clamp(1.55rem,5vw,2rem); font-weight:800; line-height:1.15;
+  background:linear-gradient(90deg,#fff,#ffe9a8 60%,#ffb3cd); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.form-head p { font-size:.93rem; line-height:1.6; margin-top:8px; }
+.form-section { margin-bottom:30px; padding-bottom:12px; }
+.sec-title { font-size:.74rem; letter-spacing:.14em; padding:6px 14px; margin-bottom:18px; border-radius:999px;
+  background:rgba(255,200,61,.1); border:1px solid rgba(255,200,61,.28); }
+.field label { font-size:.82rem; letter-spacing:.01em; }
+input, select, textarea { border-radius:16px; background:rgba(255,255,255,.06); border:1.5px solid rgba(255,255,255,.14); }
+select { appearance:none; -webkit-appearance:none; padding-right:44px; cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffc83d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 16px center; }
+input:focus, select:focus, textarea:focus { box-shadow:0 0 0 4px rgba(255,200,61,.16), 0 10px 24px rgba(0,0,0,.28); }
+.radios label { border-radius:16px; }
+.check { border-radius:16px; background:rgba(255,255,255,.05); }
+.sub-b { min-height:60px; border-radius:18px; font-family:'Sora','Poppins',sans-serif; font-size:1.02rem; }
+.okc { border-radius:32px; }
+.okc p { line-height:1.7; }
+footer { padding-top:34px; line-height:1.6; }
 </style>
 </head>
-<body>
+<body class="intro-on">
 
-<header class="hero">
-  <div class="logo">
-    <img src="logo-masterclass.png" alt="CFC Masterclass – Club Formation des Compétences">
-  </div>
-  <div class="badge">Formation nationale gratuite</div>
-  <h1 lang="ar">تكوّن لتكون</h1>
-  <p class="sub">Réservez votre place en quelques minutes.</p>
-</header>
+<canvas id="bg"></canvas>
+<div class="scene-shapes" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="geo geo-1"></div>
+  <div class="geo geo-2"></div>
+  <div class="geo geo-3"></div>
+</div>
 
-<main>
-  <div class="quote">
-    <p>Knowledge creates opportunities, and we’re here to guide you through each step of your journey.</p>
-    <small>Club formation des compétences <span class="stars">★★★★★</span></small>
-  </div>
-
-  <form id="f" novalidate>
-    <h2>Mon inscription</h2>
-    <p class="form-intro">Complétez les informations ci-dessous pour réserver votre place.</p>
-
-    <h3 class="grp">Vos informations</h3>
-    <div class="row">
-      <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" required></div>
-      <div class="field"><label for="prenom">Prénom</label><input id="prenom" name="prenom" required></div>
-    </div>
-    <div class="row">
-      <div class="field"><label for="naissance">Date de naissance</label><input type="date" id="naissance" name="naissance" required></div>
-      <div class="field"><label for="sexe">Sexe</label>
-        <select id="sexe" name="sexe" required><option value="">Choisir</option><option>Homme</option><option>Femme</option></select></div>
-    </div>
-
-    <h3 class="grp">Contact</h3>
-    <div class="row">
-      <div class="field"><label for="telephone">Téléphone</label><input type="tel" id="telephone" name="telephone" placeholder="0555 12 34 56" pattern="[0-9 +]{9,16}" required></div>
-      <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" required></div>
-    </div>
-
-    <h3 class="grp">Votre profil</h3>
-    <div class="row">
-      <div class="field"><label for="wilaya">Wilaya</label><select id="wilaya" name="wilaya" required><option value="">Choisir</option></select></div>
-      <div class="field"><label for="statut">Situation actuelle</label>
-        <select id="statut" name="statut" required><option value="">Choisir</option><option>Étudiant</option><option>Salarié</option><option>Entrepreneur / indépendant</option><option>En recherche d'emploi</option><option>Autre</option></select></div>
-    </div>
-    <div class="row">
-      <div class="field"><label for="etudes">Niveau d'études</label>
-        <select id="etudes" name="etudes" required><option value="">Choisir</option><option>Lycée / Bac</option><option>Licence</option><option>Master</option><option>Doctorat</option><option>Formation professionnelle</option><option>Autre</option></select></div>
-      <div class="field"><label for="etablissement">Établissement ou entreprise <span class="opt">(facultatif)</span></label><input id="etablissement" name="etablissement"></div>
-    </div>
-
-    <h3 class="grp">Club</h3>
-    <div class="field">
-      <label>Êtes-vous membre d'un club ?</label>
-      <div class="radios">
-        <label><input type="radio" name="membre" value="Oui" required> Oui</label>
-        <label><input type="radio" name="membre" value="Non"> Non</label>
+<!-- ===== ÉCRAN D'ACCUEIL ===== -->
+<section id="intro">
+  <div class="stage">
+    <div class="logo-wrap">
+      <span class="shockwave"></span>
+      <span class="shockwave"></span>
+      <div class="logo-glow"></div>
+      <div class="logo-box">
+        <img src="logo-masterclass-light.png" alt="CFC Masterclass – Club Formation des Compétences">
       </div>
     </div>
-    <div class="field" id="clubBox" hidden>
-      <label for="nomclub">Quel club ?</label><input id="nomclub" name="nomclub" placeholder="Nom du club">
+
+    <div class="reveal" style="transition-delay:.45s">
+      <div class="event-pill">
+        <span class="dot"></span>
+        <span>Masterclass nationale · <strong>100 % gratuite</strong></span>
+      </div>
     </div>
 
-    <h3 class="grp">Pour finir</h3>
-    <div class="field"><label for="source">Comment avez-vous connu cette formation ?</label>
-      <select id="source" name="source" required><option value="">Choisir</option><option>Facebook</option><option>Instagram</option><option>LinkedIn</option><option>Un ami / un proche</option><option>Un club</option><option>Autre</option></select></div>
-    <div class="field"><label for="attentes">Qu'attendez-vous de cette formation ? <span class="opt">(facultatif)</span></label><textarea id="attentes" name="attentes" rows="3"></textarea></div>
-
-    <div class="field check">
-      <input type="checkbox" id="accord" required>
-      <label for="accord">J'accepte que mes informations soient utilisées pour l'organisation de cette formation.</label>
+    <div class="reveal" style="transition-delay:.65s">
+      <h1 class="ar" lang="ar">تكوّن لتكون</h1>
     </div>
 
-    <button type="submit" id="btn">Valider mon inscription</button>
-    <div id="msg" role="status"></div>
-  </form>
-</main>
+    <div class="reveal" style="transition-delay:1.05s">
+      <div class="count" id="count">
+        <svg width="0" height="0" style="position:absolute">
+          <defs>
+            <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff2d75"/>
+              <stop offset="50%" stop-color="#a21fa0"/>
+              <stop offset="100%" stop-color="#ffc83d"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="ring"><i class="disc"></i><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="44"/><circle class="pg" cx="50" cy="50" r="44"/></svg><div class="in"><b>00</b><span>Jours</span></div></div>
+        <div class="ring"><i class="disc"></i><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="44"/><circle class="pg" cx="50" cy="50" r="44"/></svg><div class="in"><b>00</b><span>Heures</span></div></div>
+        <div class="ring"><i class="disc"></i><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="44"/><circle class="pg" cx="50" cy="50" r="44"/></svg><div class="in"><b>00</b><span>Minutes</span></div></div>
+        <div class="ring"><i class="disc"></i><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="44"/><circle class="pg" cx="50" cy="50" r="44"/></svg><div class="in"><b>00</b><span>Secondes</span></div></div>
+      </div>
+      <div class="live" id="live">C'est parti&nbsp;! La masterclass commence 🚀</div>
+    </div>
 
-<footer>
-  <div class="fl"><img src="logo-cfc .png" alt="CFC"></div><br>
-  Club Formation des Compétences
-</footer>
+    <div class="reveal" style="transition-delay:1.25s">
+      <button type="button" class="btn-cta ripple-btn" id="go">
+        <span>Rejoindre la masterclass</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAGE DU FORMULAIRE UNIQUE ===== -->
+<div id="page">
+  <div class="wrap">
+    <div class="topbar">
+      <img src="logo-masterclass-light.png" alt="CFC Masterclass">
+      <button type="button" class="btn-back ripple-btn" id="back">← Retour</button>
+    </div>
+
+    <div class="banner-info">
+      <p><strong>CFC Masterclass</strong> — Une formation gratuite pour passer au niveau supérieur</p>
+      <span class="banner-date">📅 20 Décembre 2026</span>
+    </div>
+
+    <form class="form-card" id="f" novalidate>
+      <div class="card-glare" id="glare"></div>
+
+      <div class="form-head">
+        <h2>Rejoignez la masterclass</h2>
+        <p>Quelques informations suffisent pour sécuriser votre place. Ça prend moins de deux minutes.</p>
+      </div>
+
+      <!-- BLOC 1 : IDENTITÉ -->
+      <div class="form-section">
+        <div class="sec-title">À propos de vous</div>
+        <div class="row">
+          <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" placeholder="Votre nom" required></div>
+          <div class="field"><label for="prenom">Prénom</label><input id="prenom" name="prenom" placeholder="Votre prénom" required></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="naissance">Date de naissance</label><input type="date" id="naissance" name="naissance" required></div>
+          <div class="field"><label for="wilaya">Wilaya</label><select id="wilaya" name="wilaya" required><option value="">Choisissez votre wilaya</option></select></div>
+        </div>
+      </div>
+
+      <!-- BLOC 2 : CONTACT & PARCOURS -->
+      <div class="form-section">
+        <div class="sec-title">Vos coordonnées &amp; votre parcours</div>
+        <div class="row">
+          <div class="field"><label for="telephone">Téléphone</label><input type="tel" id="telephone" name="telephone" placeholder="0555 12 34 56" pattern="[0-9 +]{9,16}" required></div>
+          <div class="field"><label for="email">Adresse e-mail</label><input type="email" id="email" name="email" placeholder="exemple@email.com" required></div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="etudes">Niveau d'études</label>
+            <select id="etudes" name="etudes" required>
+              <option value="">Choisir votre niveau</option>
+              <option>Lycée / Bac</option>
+              <option>Licence</option>
+              <option>Master</option>
+              <option>Doctorat</option>
+              <option>Formation professionnelle</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="field"><label for="etablissement">Établissement / Entreprise <span class="opt">(facultatif)</span></label><input id="etablissement" name="etablissement" placeholder="Université, école, société..."></div>
+        </div>
+      </div>
+
+      <!-- BLOC 3 : CLUB & ATTENTES -->
+      <div class="form-section">
+        <div class="sec-title">Votre participation</div>
+        <div class="field">
+          <label>Faites-vous partie d'un club ?</label>
+          <div class="radios">
+            <label><input type="radio" name="membre" value="Oui" required> Oui</label>
+            <label><input type="radio" name="membre" value="Non"> Non</label>
+          </div>
+        </div>
+        <div class="field" id="clubBox" hidden><label for="nomclub">Comment s'appelle votre club ?</label><input id="nomclub" name="nomclub" placeholder="Ex : Club Formation des Compétences"></div>
+        <div class="field">
+          <label for="source">Comment avez-vous entendu parler de nous ?</label>
+          <select id="source" name="source" required>
+            <option value="">Choisir une option</option>
+            <option>Facebook</option>
+            <option>Instagram</option>
+            <option>LinkedIn</option>
+            <option>Un ami / un proche</option>
+            <option>Un club</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="field"><label for="attentes">Qu'aimeriez-vous en retirer ? <span class="opt">(facultatif)</span></label><textarea id="attentes" name="attentes" rows="3" placeholder="Vos objectifs, vos questions, les thèmes qui vous intéressent..."></textarea></div>
+        <div class="check">
+          <input type="checkbox" id="accord" required>
+          <label for="accord">J'autorise le CFC à utiliser mes informations uniquement pour organiser cette formation.</label>
+        </div>
+      </div>
+
+      <div class="submit-wrap">
+        <button type="submit" class="sub-b ripple-btn" id="btn">Je confirme mon inscription</button>
+      </div>
+      <div id="msg" role="status"></div>
+    </form>
+
+    <footer>
+      <img src="logo-cfc-light.png" alt="Club Formation des Compétences"><br>
+      Club Formation des Compétences · Apprendre, progresser, réussir
+    </footer>
+  </div>
+</div>
+
+<!-- ===== MODALE DE VALIDATION ===== -->
+<div id="ok" role="dialog" aria-modal="true" aria-labelledby="okt">
+  <div class="okc" id="okc">
+    <div class="tb">
+      <svg viewBox="0 0 104 104" aria-hidden="true">
+        <circle class="c" cx="52" cy="52" r="48"/>
+        <path class="t" d="M31 54l15 15 28-31"/>
+      </svg>
+    </div>
+    <h3 id="okt">Votre place est réservée&nbsp;!</h3>
+    <p id="okp"></p>
+    <button type="button" class="ripple-btn" id="okx">Super, merci !</button>
+  </div>
+</div>
 
 <script>
-const SCRIPT_URL="https://script.google.com/macros/s/AKfycbzeIKJ0jWUfLEupDmtSd8iUcVL20r2UoiTJqjke2MAC-pdEuFutVnCIddRD1xN6ALgLJA/exec";
+const DATE_FORMATION = "2026-12-20T09:00:00";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzeIKJ0jWUfLEupDmtSd8iUcVL20r2UoiTJqjke2MAC-pdEuFutVnCIddRD1xN6ALgLJA/exec";
+const $ = id => document.getElementById(id);
 
-const wilayas="Adrar,Chlef,Laghouat,Oum El Bouaghi,Batna,Béjaïa,Biskra,Béchar,Blida,Bouira,Tamanrasset,Tébessa,Tlemcen,Tiaret,Tizi Ouzou,Alger,Djelfa,Jijel,Sétif,Saïda,Skikda,Sidi Bel Abbès,Annaba,Guelma,Constantine,Médéa,Mostaganem,M'Sila,Mascara,Ouargla,Oran,El Bayadh,Illizi,Bordj Bou Arréridj,Boumerdès,El Tarf,Tindouf,Tissemsilt,El Oued,Khenchela,Souk Ahras,Tipaza,Mila,Aïn Defla,Naâma,Aïn Témouchent,Ghardaïa,Relizane,Timimoun,Bordj Badji Mokhtar,Ouled Djellal,Béni Abbès,In Salah,In Guezzam,Touggourt,Djanet,El M'Ghair,El Meniaa".split(",");
-const sel=document.getElementById("wilaya");
-wilayas.forEach((w,i)=>sel.add(new Option((i+1)+" - "+w,w)));
+/* ===== Particules interactives ===== */
+(function(){
+  const c = $("bg"), x = c.getContext("2d");
+  let w, h, P = [], mouse = { x: -999, y: -999 };
+  const cols = ["255,45,117", "255,200,61", "255,255,255", "162,31,160"];
 
-const f=document.getElementById("f"),msg=document.getElementById("msg"),btn=document.getElementById("btn");
-const box=document.getElementById("clubBox"),nomclub=document.getElementById("nomclub");
+  window.addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+  function size(){
+    const d = devicePixelRatio || 1;
+    w = innerWidth; h = innerHeight;
+    c.width = w * d; c.height = h * d;
+    x.setTransform(d, 0, 0, d, 0, 0);
+    P = Array.from({ length: Math.min(75, Math.floor(w / 15)) }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - .5) * .45, vy: (Math.random() - .5) * .45,
+      r: Math.random() * 2.2 + .8, c: cols[Math.floor(Math.random() * 4)]
+    }));
+  }
+  size();
+  addEventListener("resize", size);
+
+  function loop(){
+    x.clearRect(0, 0, w, h);
+    P.forEach((p, i) => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+
+      x.fillStyle = "rgba(" + p.c + ",.85)";
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, Math.PI * 2); x.fill();
+
+      const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+      if (dm < 150) {
+        x.strokeStyle = "rgba(255,200,61," + (.25 * (1 - dm / 150)) + ")";
+        x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(mouse.x, mouse.y); x.stroke();
+      }
+
+      for (let j = i + 1; j < P.length; j++) {
+        const q = P[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < 115) {
+          x.strokeStyle = "rgba(255,255,255," + (.12 * (1 - d / 115)) + ")";
+          x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke();
+        }
+      }
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ===== Animation Intro ===== */
+const intro = $("intro"), page = $("page");
+setTimeout(() => intro.classList.add("ready"), 1100);
+
+/* ===== Compte à rebours ===== */
+const target = new Date(DATE_FORMATION).getTime();
+const rings = [...document.querySelectorAll(".ring")], MAX = [30, 24, 60, 60], C = 276.46;
+const pad = n => String(n).padStart(2, "0");
+let timer;
+
+function tick(){
+  const d = target - Date.now();
+  if (isNaN(target) || d <= 0) {
+    $("count").style.display = "none";
+    $("live").style.display = "block";
+    clearInterval(timer);
+    return;
+  }
+  const v = [
+    Math.floor(d / 864e5),
+    Math.floor(d / 36e5) % 24,
+    Math.floor(d / 6e4) % 60,
+    Math.floor(d / 1e3) % 60
+  ];
+  v.forEach((n, i) => {
+    const b = rings[i].querySelector("b"), s = pad(n);
+    if (b.textContent !== s) {
+      b.textContent = s;
+      b.classList.remove("flip");
+      void b.offsetWidth;
+      b.classList.add("flip");
+    }
+    rings[i].querySelector(".pg").style.strokeDashoffset = C * (1 - Math.min(n / MAX[i], 1));
+  });
+}
+tick();
+timer = setInterval(tick, 1000);
+
+/* ===== Effet 3D Tilt sur la carte formulaire ===== */
+const card = $("f"), glare = $("glare");
+if (window.matchMedia("(pointer: fine)").matches) {
+  card.addEventListener("mousemove", e => {
+    const r = card.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    const rx = ((y / r.height) - 0.5) * -3.5;
+    const ry = ((x / r.width) - 0.5) * 3.5;
+    card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+    glare.style.setProperty("--mx", `${(x / r.width) * 100}%`);
+    glare.style.setProperty("--my", `${(y / r.height) * 100}%`);
+  });
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "rotateX(0deg) rotateY(0deg)";
+  });
+}
+
+/* ===== Effet Ripple sur les boutons ===== */
+document.querySelectorAll(".ripple-btn").forEach(btn => {
+  btn.addEventListener("click", function(e) {
+    const circle = document.createElement("span");
+    const d = Math.max(this.clientWidth, this.clientHeight);
+    const rect = this.getBoundingClientRect();
+    circle.style.width = circle.style.height = `${d}px`;
+    circle.style.left = `${e.clientX - rect.left - d / 2}px`;
+    circle.style.top = `${e.clientY - rect.top - d / 2}px`;
+    circle.classList.add("ripple");
+    this.querySelector(".ripple")?.remove();
+    this.appendChild(circle);
+  });
+});
+
+/* ===== Navigation ===== */
+$("go").onclick = () => {
+  intro.classList.add("leave");
+  document.body.classList.remove("intro-on");
+  page.classList.add("show");
+  scrollTo({ top: 0, behavior: "smooth" });
+};
+$("back").onclick = () => {
+  page.classList.remove("show");
+  intro.classList.remove("leave");
+  document.body.classList.add("intro-on");
+};
+
+/* ===== Liste des 58 Wilayas ===== */
+"Adrar,Chlef,Laghouat,Oum El Bouaghi,Batna,Béjaïa,Biskra,Béchar,Blida,Bouira,Tamanrasset,Tébessa,Tlemcen,Tiaret,Tizi Ouzou,Alger,Djelfa,Jijel,Sétif,Saïda,Skikda,Sidi Bel Abbès,Annaba,Guelma,Constantine,Médéa,Mostaganem,M'Sila,Mascara,Ouargla,Oran,El Bayadh,Illizi,Bordj Bou Arréridj,Boumerdès,El Tarf,Tindouf,Tissemsilt,El Oued,Khenchela,Souk Ahras,Tipaza,Mila,Aïn Defla,Naâma,Aïn Témouchent,Ghardaïa,Relizane,Timimoun,Bordj Badji Mokhtar,Ouled Djellal,Béni Abbès,In Salah,In Guezzam,Touggourt,Djanet,El M'Ghair,El Meniaa"
+  .split(",")
+  .forEach((w, i) => $("wilaya").add(new Option((i + 1) + " - " + w, w)));
+
+/* ===== Gestion champ conditionnel Club & Validation globale ===== */
+const f = $("f"), msg = $("msg"), btn = $("btn");
+const box = $("clubBox"), nomclub = $("nomclub");
 
 function majClub(){
-  const oui=f.membre.value==="Oui";
-  box.hidden=!oui;
-  nomclub.required=oui;
-  if(!oui)nomclub.value="";
+  const oui = f.membre.value === "Oui";
+  box.hidden = !oui;
+  nomclub.required = oui;
+  if (!oui) nomclub.value = "";
 }
-f.querySelectorAll('input[name="membre"]').forEach(r=>r.addEventListener("change",majClub));
-f.addEventListener("reset",()=>setTimeout(majClub));
+f.querySelectorAll('input[name="membre"]').forEach(r => r.addEventListener("change", majClub));
 
-f.addEventListener("submit",async e=>{
-  e.preventDefault();
-  msg.className="";msg.style.display="none";
-  if(!f.checkValidity()){f.reportValidity();return;}
-  btn.disabled=true;btn.textContent="Envoi en cours...";
-  try{
-    const data=Object.fromEntries(new FormData(f));
-    const r=await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(data)});
-    const j=await r.json();
-    if(!j.ok)throw new Error(j.erreur||"Erreur serveur");
-    msg.textContent="Inscription enregistrée. Merci "+data.prenom+" !";
-    msg.className="ok";
-    f.reset();
-  }catch(err){
-    msg.textContent=err.message||"Erreur de connexion, réessayez.";
-    msg.className="ko";
+function valid(){
+  for (const el of f.querySelectorAll("input,select,textarea")) {
+    if (!el.checkValidity()) {
+      el.classList.remove("shake");
+      void el.offsetWidth;
+      el.classList.add("shake");
+      el.reportValidity();
+      return false;
+    }
   }
-  btn.disabled=false;btn.textContent="Valider mon inscription";
+  return true;
+}
+
+/* ===== Modale de succès ===== */
+function succes(prenom){
+  $("okp").textContent = "Bravo " + prenom + " ! Votre inscription est bien enregistrée. Nous avons hâte de vous retrouver à la masterclass.";
+  const okc = $("okc");
+  okc.querySelectorAll(".cf").forEach(c => c.remove());
+  const cols = ["#22c55e", "#ffc83d", "#ff2d75", "#6b21a8", "#ffffff"];
+  for (let i = 0; i < 48; i++) {
+    const c = document.createElement("i");
+    c.className = "cf";
+    c.style.cssText = `left:${Math.random() * 100}%;background:${cols[i % cols.length]};animation-duration:${1.5 + Math.random() * 1.4}s;animation-delay:${.2 + Math.random() * .6}s`;
+    okc.appendChild(c);
+  }
+  $("ok").classList.add("show");
+}
+$("okx").onclick = () => $("ok").classList.remove("show");
+
+f.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!valid()) return;
+
+  btn.disabled = true;
+  btn.textContent = "Un instant, on réserve votre place...";
+  msg.className = "";
+
+  try {
+    const data = Object.fromEntries(new FormData(f));
+    const r = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(data) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.erreur || "Erreur serveur");
+    f.reset();
+    majClub();
+    succes(data.prenom);
+  } catch (err) {
+    msg.textContent = err.message || "Oups, la connexion a échoué. Vérifiez votre réseau et réessayez.";
+    msg.className = "ko";
+  }
+  btn.disabled = false;
+  btn.textContent = "Je confirme mon inscription";
 });
 </script>
 </body>
