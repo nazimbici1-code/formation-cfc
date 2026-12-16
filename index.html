@@ -6,7 +6,7 @@
 <title>CFC Masterclass – Réservez votre place</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Sora:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Sora:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #130b2e;
@@ -16,6 +16,7 @@
   --line-strong: rgba(255,255,255,.28);
   --violet: #6b21a8;
   --magenta: #e11d64;
+  --crimson: #e11d64;
   --magenta-hover: #f0307a;
   --gold: #ffc83d;
   --text: #ffffff;
@@ -338,11 +339,91 @@ footer img { width: 76px; height: auto; margin-bottom: 8px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01s !important; transition-duration: .01s !important; }
 }
+.langs{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:4px;direction:ltr}
+.langs button{background:var(--surface);color:var(--muted);border:1px solid var(--line-strong);border-radius:8px;padding:5px 12px;font-size:.8rem}
+.langs button[aria-pressed="true"]{background:var(--magenta);border-color:var(--magenta);color:#fff}
+#intro{padding-top:56px}#page{padding-top:56px}
+.count.days{grid-template-columns:minmax(120px,160px);justify-content:center}
+.count.days .ring:not(:first-child){display:none}
+.banner-info{border-left-width:1px;border-inline-start:3px solid var(--gold)}
+[dir=rtl] body{font-family:'Cairo',sans-serif}
+[dir=rtl] :is(h2,h3,.sec-title,.sub-b){font-family:'Cairo',sans-serif}
+[dir=rtl] *{letter-spacing:0!important}
+[dir=rtl] select{padding-right:14px;padding-left:42px;background-position:left 14px center}
+[dir=rtl] .btn-cta svg{transform:scaleX(-1)}
+#telephone,#email{direction:ltr}[dir=rtl] :is(#telephone,#email){text-align:right}
+/* décor épuré */
+.scene-shapes,#bg{display:none}
+body{background:radial-gradient(ellipse 120% 70% at 50% -10%,#5b1a75 0%,#24104f 45%,#0f0828 100%) fixed}
+#intro::before{content:"";position:fixed;left:50%;top:72%;width:200vmax;height:200vmax;transform:translateX(-50%);border-radius:50%;background:#0f0828;border-top:3px solid var(--magenta);z-index:-1}
+/* langues dans le coin */
+.langs{left:auto;right:14px;top:12px;transform:none;gap:0;padding:3px;border:1px solid var(--line-strong);border-radius:99px;background:rgba(15,8,40,.6)}
+[dir=rtl] .langs{right:auto;left:14px}
+.langs button,.langs button[aria-pressed="true"]{border:0;border-radius:99px;padding:5px 11px}
+.langs button:not([aria-pressed="true"]){background:transparent}
+#intro,#page{padding-top:64px}
+.event-pill{border-radius:99px;margin-top:18px}
+h1.ar{margin:4px 0 22px;text-shadow:0 6px 30px rgba(225,29,100,.55)}
+.count{gap:0;border:1px solid var(--line-strong);border-radius:20px;background:rgba(255,255,255,.05);direction:ltr}
+.ring{background:none;border:0;border-radius:0}
+.ring+.ring{border-left:1px solid var(--line)}
+.ring b{color:var(--gold)}.ring span{text-transform:none;letter-spacing:0;font-size:.75rem}
+.btn-cta,.sub-b{border-radius:99px;box-shadow:0 10px 30px rgba(225,29,100,.4)}
+.form-card{border-radius:24px;border-top:4px solid var(--magenta);box-shadow:0 30px 70px rgba(0,0,0,.35)}
+input,select,textarea{border-color:var(--line);background-color:#140c35}
+/* animation d'ouverture */
+#splash{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0f0828;cursor:pointer;transition:transform .8s var(--ease),visibility .8s}
+#splash.done{transform:translateY(-101%);visibility:hidden}
+#splash svg{width:min(320px,80vw);overflow:visible}
+#splash path{fill:none;stroke:var(--magenta);stroke-width:12;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s .15s var(--ease) forwards}
+#splash img{width:min(340px,84vw);opacity:0;animation:pop .8s .7s var(--ease) forwards}
+#splash p{font:900 clamp(2rem,9vw,3rem) 'Cairo',sans-serif;color:var(--gold);opacity:0;animation:pop .7s 1.4s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:none}}
+/* formulaire sobre : fiche blanche */
+.prog{position:sticky;top:0;z-index:5;height:4px;margin-bottom:14px;background:var(--line);direction:ltr}
+.prog i{display:block;height:100%;width:0;background:var(--magenta);transition:width .4s}
+.prog b{display:none}
+.banner-info{background:none;border:0;padding:0 4px}
+.form-card{background:#fff;color:#1c1233;border:0;border-radius:8px;box-shadow:none}
+.form-head{padding-bottom:20px;border-bottom:3px solid #1c1233}
+.form-head p,.opt{color:#6b6480}
+.form-section{margin-bottom:28px}
+.sec-title{color:#1c1233;font-size:1.1rem}
+.sec-title::before,.sec-title::after{display:none}
+.field label,.field:focus-within label,.check label{color:#352b52}
+input,select,textarea{background-color:#f6f5f9;border:1px solid #d5d1e0;border-radius:6px;color:#1c1233}
+input::placeholder,textarea::placeholder{color:#8a849c}
+input:hover,select:hover,textarea:hover{border-color:#8a849c}
+input:focus,select:focus,textarea:focus{background-color:#fff;border-color:#5b1a75;box-shadow:0 0 0 2px #5b1a75}
+input[type=date]{color-scheme:light}
+select option{background:#fff;color:#1c1233}
+.radios label,.check{background:#f6f5f9;border-color:#d5d1e0;color:#1c1233;border-radius:6px}
+.radios label:has(input:checked){background:#fdeaf1;border-color:var(--magenta);color:#1c1233}
+.radios input,.check input{accent-color:var(--magenta)}
+.sub-b{border-radius:6px;box-shadow:none}
+#msg{color:#9c0f43}
+.conf{position:fixed;top:-12px;width:9px;height:14px;z-index:60;pointer-events:none}
+#ok.show .tb{animation:pop .6s .1s var(--ease) both}
+#ok .t{stroke-dasharray:80;stroke-dashoffset:80;transition:stroke-dashoffset .6s .5s}
+#ok.show .t{stroke-dashoffset:0}
+#splash{transition:background-color .9s ease}
+#splash.done{transform:none;visibility:visible;background:transparent;pointer-events:none}
+#splash img{transition:transform .9s cubic-bezier(.65,0,.35,1)}
+#splash svg,#splash p{transition:opacity .35s}
+#splash.done svg,#splash.done p{animation:none;opacity:0}
+#splash.done path{stroke-dashoffset:0}
 </style>
 </head>
 <body class="intro-on">
 
 
+<div class="langs"><button type="button" data-l="fr">FR</button><button type="button" data-l="ar" lang="ar">عربي</button><button type="button" data-l="en">EN</button></div>
+<div id="splash" aria-hidden="true">
+  <svg viewBox="0 0 320 90"><path d="M12 78 Q160 -18 308 78" pathLength="1"/></svg>
+  <img src="logo-masterclass-light.png" alt="">
+  <p lang="ar" dir="rtl">تكوّن لتكون</p>
+</div>
 <canvas id="bg"></canvas>
 <div class="scene-shapes" aria-hidden="true">
   <div class="orb orb-1"></div>
@@ -404,6 +485,7 @@ footer img { width: 76px; height: auto; margin-bottom: 8px; }
       <span class="banner-date">20 Décembre 2026</span>
     </div>
 
+    <div class="prog" aria-hidden="true"><div><i id="bar"></i></div><b id="pct">0%</b></div>
     <form class="form-card" id="f" novalidate>
       <div class="form-head">
         <h2>Rejoignez la masterclass</h2>
@@ -425,7 +507,7 @@ footer img { width: 76px; height: auto; margin-bottom: 8px; }
 
       <!-- BLOC 2 : CONTACT & PARCOURS -->
       <div class="form-section">
-        <div class="sec-title">Vos coordonnées &amp; votre parcours</div>
+        <div class="sec-title">Vos coordonnées et vos études</div>
         <div class="row">
           <div class="field"><label for="telephone">Téléphone</label><input type="tel" id="telephone" name="telephone" placeholder="0555 12 34 56" pattern="[0-9 +]{9,16}" required></div>
           <div class="field"><label for="email">Adresse e-mail</label><input type="email" id="email" name="email" placeholder="exemple@email.com" required></div>
@@ -443,7 +525,7 @@ footer img { width: 76px; height: auto; margin-bottom: 8px; }
               <option>Autre</option>
             </select>
           </div>
-          <div class="field"><label for="etablissement">Établissement / Entreprise <span class="opt">(facultatif)</span></label><input id="etablissement" name="etablissement" placeholder="Université, école, société..."></div>
+          <div class="field"><label for="etablissement">Université ou école</label><input id="etablissement" name="etablissement" placeholder="Ex : Université Constantine 1" required></div>
         </div>
       </div>
 
@@ -472,7 +554,7 @@ footer img { width: 76px; height: auto; margin-bottom: 8px; }
         </div>
         <div class="field"><label for="attentes">Qu'aimeriez-vous en retirer ? <span class="opt">(facultatif)</span></label><textarea id="attentes" name="attentes" rows="3" placeholder="Vos objectifs, vos questions, les thèmes qui vous intéressent..."></textarea></div>
         <div class="check">
-          <input type="checkbox" id="accord" required>
+          <input type="checkbox" id="accord" name="accord" value="Oui" required>
           <label for="accord">J'autorise le CFC à utiliser mes informations uniquement pour organiser cette formation.</label>
         </div>
       </div>
@@ -506,89 +588,44 @@ footer img { width: 76px; height: auto; margin-bottom: 8px; }
 </div>
 
 <script>
-const DATE_FORMATION = "2026-12-20T09:00:00";
+const DATE_JOUR = "2026-12-20";
+const HEURE = ""; // à remplir quand l'heure est décidée, ex. "09:00" (heure d'Algérie)
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzeIKJ0jWUfLEupDmtSd8iUcVL20r2UoiTJqjke2MAC-pdEuFutVnCIddRD1xN6ALgLJA/exec";
 const $ = id => document.getElementById(id);
 
-/* ===== Particules interactives ===== */
-(function(){
-  const c = $("bg"), x = c.getContext("2d");
-  let w, h, P = [], mouse = { x: -999, y: -999 };
-  const cols = ["255,45,117", "255,200,61", "255,255,255", "162,31,160"];
-
-  window.addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-
-  function size(){
-    const d = devicePixelRatio || 1;
-    w = innerWidth; h = innerHeight;
-    c.width = w * d; c.height = h * d;
-    x.setTransform(d, 0, 0, d, 0, 0);
-    P = Array.from({ length: Math.min(75, Math.floor(w / 15)) }, () => ({
-      x: Math.random() * w, y: Math.random() * h,
-      vx: (Math.random() - .5) * .45, vy: (Math.random() - .5) * .45,
-      r: Math.random() * 2.2 + .8, c: cols[Math.floor(Math.random() * 4)]
-    }));
-  }
-  size();
-  addEventListener("resize", size);
-
-  function loop(){
-    x.clearRect(0, 0, w, h);
-    P.forEach((p, i) => {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > w) p.vx *= -1;
-      if (p.y < 0 || p.y > h) p.vy *= -1;
-
-      x.fillStyle = "rgba(" + p.c + ",.85)";
-      x.beginPath(); x.arc(p.x, p.y, p.r, 0, Math.PI * 2); x.fill();
-
-      const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-      if (dm < 150) {
-        x.strokeStyle = "rgba(255,200,61," + (.25 * (1 - dm / 150)) + ")";
-        x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(mouse.x, mouse.y); x.stroke();
-      }
-
-      for (let j = i + 1; j < P.length; j++) {
-        const q = P[j], d = Math.hypot(p.x - q.x, p.y - q.y);
-        if (d < 115) {
-          x.strokeStyle = "rgba(255,255,255," + (.12 * (1 - d / 115)) + ")";
-          x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke();
-        }
-      }
-    });
-    requestAnimationFrame(loop);
-  }
-  loop();
-})();
-
 /* ===== Animation Intro ===== */
 const intro = $("intro"), page = $("page");
-setTimeout(() => intro.classList.add("ready"), 1100);
+const splash = $("splash");
+let ouvert = false;
+function ouvrir(){
+  if (ouvert) return; ouvert = true;
+  const de = splash.querySelector("img"), vers = document.querySelector(".logo-box img");
+  de.style.animation = "none"; de.style.opacity = 1;
+  const a = de.getBoundingClientRect(), b = vers.getBoundingClientRect();
+  vers.style.opacity = 0;
+  splash.classList.add("done");
+  de.style.transform = `translate(${b.left + b.width / 2 - a.left - a.width / 2}px,${b.top + b.height / 2 - a.top - a.height / 2}px) scale(${b.width / a.width})`;
+  setTimeout(() => intro.classList.add("ready"), 350);
+  setTimeout(() => { vers.style.opacity = 1; splash.style.display = "none"; }, 950);
+}
+setTimeout(ouvrir, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 2600);
+splash.onclick = ouvrir;
 
 /* ===== Compte à rebours ===== */
-const target = new Date(DATE_FORMATION).getTime();
+const target = new Date(DATE_JOUR + "T" + (HEURE || "00:00") + ":00+01:00").getTime();
 const rings = [...document.querySelectorAll(".ring")];
 const pad = n => String(n).padStart(2, "0");
 let timer;
-
 function tick(){
   const d = target - Date.now();
-  if (isNaN(target) || d <= 0) {
+  if (d <= 0) {
     $("count").style.display = "none";
     $("live").style.display = "block";
     clearInterval(timer);
     return;
   }
-  const v = [
-    Math.floor(d / 864e5),
-    Math.floor(d / 36e5) % 24,
-    Math.floor(d / 6e4) % 60,
-    Math.floor(d / 1e3) % 60
-  ];
-  v.forEach((n, i) => {
-    const b = rings[i].querySelector("b"), s = pad(n);
-    if (b.textContent !== s) b.textContent = s;
-  });
+  const v = [Math.floor(d / 864e5), Math.floor(d / 36e5) % 24, Math.floor(d / 6e4) % 60, Math.floor(d / 1e3) % 60];
+  v.forEach((n, i) => rings[i].querySelector("b").textContent = pad(n));
 }
 tick();
 timer = setInterval(tick, 1000);
@@ -602,12 +639,13 @@ $("go").onclick = () => {
 };
 $("back").onclick = () => {
   page.classList.remove("show");
+  scrollTo(0, 0);
   intro.classList.remove("leave");
   document.body.classList.add("intro-on");
 };
 
-/* ===== Liste des 58 Wilayas ===== */
-"Adrar,Chlef,Laghouat,Oum El Bouaghi,Batna,Béjaïa,Biskra,Béchar,Blida,Bouira,Tamanrasset,Tébessa,Tlemcen,Tiaret,Tizi Ouzou,Alger,Djelfa,Jijel,Sétif,Saïda,Skikda,Sidi Bel Abbès,Annaba,Guelma,Constantine,Médéa,Mostaganem,M'Sila,Mascara,Ouargla,Oran,El Bayadh,Illizi,Bordj Bou Arréridj,Boumerdès,El Tarf,Tindouf,Tissemsilt,El Oued,Khenchela,Souk Ahras,Tipaza,Mila,Aïn Defla,Naâma,Aïn Témouchent,Ghardaïa,Relizane,Timimoun,Bordj Badji Mokhtar,Ouled Djellal,Béni Abbès,In Salah,In Guezzam,Touggourt,Djanet,El M'Ghair,El Meniaa"
+/* ===== Liste des 69 Wilayas ===== */
+"Adrar,Chlef,Laghouat,Oum El Bouaghi,Batna,Béjaïa,Biskra,Béchar,Blida,Bouira,Tamanrasset,Tébessa,Tlemcen,Tiaret,Tizi Ouzou,Alger,Djelfa,Jijel,Sétif,Saïda,Skikda,Sidi Bel Abbès,Annaba,Guelma,Constantine,Médéa,Mostaganem,M'Sila,Mascara,Ouargla,Oran,El Bayadh,Illizi,Bordj Bou Arréridj,Boumerdès,El Tarf,Tindouf,Tissemsilt,El Oued,Khenchela,Souk Ahras,Tipaza,Mila,Aïn Defla,Naâma,Aïn Témouchent,Ghardaïa,Relizane,Timimoun,Bordj Badji Mokhtar,Ouled Djellal,Béni Abbès,In Salah,In Guezzam,Touggourt,Djanet,El M'Ghair,El Meniaa,Aflou,Barika,El Kantara,Bir El Ater,El Aricha,Ksar Chellala,Aïn Ouessara,Messaad,Ksar El Boukhari,Bou Saâda,El Abiodh Sidi Cheikh"
   .split(",")
   .forEach((w, i) => $("wilaya").add(new Option((i + 1) + " - " + w, w)));
 
@@ -638,8 +676,10 @@ function valid(){
 
 /* ===== Modale de succès ===== */
 function succes(prenom){
-  $("okp").textContent = "Bravo " + prenom + " ! Votre inscription est bien enregistrée. Nous avons hâte de vous retrouver à la masterclass.";
+  dernier = prenom;
+  $("okp").textContent = T.ok.replace("{n}", prenom);
   $("ok").classList.add("show");
+  confettis();
 }
 $("okx").onclick = () => $("ok").classList.remove("show");
 
@@ -648,11 +688,12 @@ f.addEventListener("submit", async e => {
   if (!valid()) return;
 
   btn.disabled = true;
-  btn.textContent = "Un instant, on réserve votre place...";
+  btn.textContent = T.wait;
   msg.className = "";
 
   try {
     const data = Object.fromEntries(new FormData(f));
+    data.langue = lang;
     const r = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(data) });
     const j = await r.json();
     if (!j.ok) throw new Error(j.erreur || "Erreur serveur");
@@ -660,12 +701,114 @@ f.addEventListener("submit", async e => {
     majClub();
     succes(data.prenom);
   } catch (err) {
-    msg.textContent = err.message || "Oups, la connexion a échoué. Vérifiez votre réseau et réessayez.";
+    msg.textContent = (err instanceof TypeError || err instanceof SyntaxError) ? T.net : err.message;
     msg.className = "ko";
   }
   btn.disabled = false;
-  btn.textContent = "Je confirme mon inscription";
+  btn.textContent = T.send;
 });
+const ROWS = `.event-pill span|0|Masterclass en ligne · 100 % gratuite|ماستر كلاس عن بُعد · مجانية 100٪|Online masterclass · 100% free
+.ring span|0|Jours|أيام|Days
+.ring span|1|Heures|ساعات|Hours
+.ring span|2|Minutes|دقائق|Minutes
+.ring span|3|Secondes|ثوانٍ|Seconds
+#live|0|C'est le grand jour !|إنه اليوم الموعود!|Today is the day!
+#go span|0|Rejoindre la masterclass|انضم إلى الماستر كلاس|Join the masterclass
+#back|0|← Retour|→ رجوع|← Back
+.banner-info p|0|CFC Masterclass — formation gratuite en ligne|ماستر كلاس CFC — تكوين مجاني عن بُعد|CFC Masterclass — free online training
+.banner-date|0|20 décembre 2026 · heure annoncée bientôt|20 ديسمبر 2026 · التوقيت يُعلن قريبًا|December 20, 2026 · time to be announced
+.form-head h2|0|Rejoignez la masterclass|انضم إلى الماستر كلاس|Join the masterclass
+.form-head p|0|Formation réservée aux étudiants. Quelques informations suffisent.|تكوين خاص بالطلبة. بعض المعلومات تكفي.|Training for students only. A few details are enough.
+.sec-title|0|À propos de vous|معلوماتك الشخصية|About you
+.sec-title|1|Vos coordonnées et vos études|الاتصال والدراسة|Contact and studies
+.sec-title|2|Votre participation|مشاركتك|Your participation
+label[for=nom]|0|Nom|اللقب|Last name
+label[for=prenom]|0|Prénom|الاسم|First name
+label[for=naissance]|0|Date de naissance|تاريخ الميلاد|Date of birth
+label[for=wilaya]|0|Wilaya|الولاية|Wilaya
+label[for=telephone]|0|Téléphone|رقم الهاتف|Phone
+label[for=email]|0|Adresse e-mail|البريد الإلكتروني|Email address
+label[for=etudes]|0|Niveau d'études|المستوى الدراسي|Education level
+label[for=etablissement]|0|Université ou école|الجامعة أو المدرسة|University or school
+.field:has(.radios)>label|0|Faites-vous partie d'un club ?|هل أنت عضو في نادٍ؟|Are you a member of a club?
+.radios label|0|Oui|نعم|Yes
+.radios label|1|Non|لا|No
+label[for=nomclub]|0|Comment s'appelle votre club ?|ما اسم ناديك؟|What is your club called?
+label[for=source]|0|Comment avez-vous entendu parler de nous ?|كيف سمعت عنا؟|How did you hear about us?
+label[for=attentes]|0|Qu'aimeriez-vous en retirer ? (facultatif)|ماذا تنتظر من التكوين؟ (اختياري)|What would you like to get out of it? (optional)
+label[for=accord]|0|J'autorise le CFC à utiliser mes informations uniquement pour organiser cette formation.|أسمح لنادي CFC باستعمال معلوماتي لتنظيم هذا التكوين فقط.|I allow CFC to use my information only to organise this training.
+#btn|0|Je confirme mon inscription|تأكيد التسجيل|Confirm my registration
+#okt|0|Félicitations, inscription réussie !|مبروك، تم تسجيلك بنجاح!|Congratulations, you're registered!
+#okx|0|Super, merci !|رائع، شكرًا!|Great, thanks!
+#nom|p|Votre nom|لقبك|Your last name
+#prenom|p|Votre prénom|اسمك|Your first name
+#etablissement|p|Ex : Université Constantine 1|مثال: جامعة قسنطينة 1|E.g. University of Constantine 1
+#nomclub|p|Nom du club|اسم النادي|Club name
+#attentes|p|Vos objectifs, vos questions...|أهدافك، أسئلتك...|Your goals, your questions...
+#wilaya option|0|Choisissez votre wilaya|اختر ولايتك|Choose your wilaya
+#etudes option|0|Choisir votre niveau|اختر مستواك|Choose your level
+#etudes option|1|Lycée / Bac|ثانوي / بكالوريا|High school
+#etudes option|2|Licence|ليسانس|Bachelor's
+#etudes option|3|Master|ماستر|Master's
+#etudes option|4|Doctorat|دكتوراه|PhD
+#etudes option|5|Formation professionnelle|تكوين مهني|Vocational training
+#etudes option|6|Autre|آخر|Other
+#source option|0|Choisir une option|اختر إجابة|Choose an option
+#source option|4|Un ami / un proche|صديق / قريب|A friend / relative
+#source option|5|Un club|نادٍ|A club
+#source option|6|Autre|آخر|Other`.split("\n").map(r => r.split("|"));
+const MSG = {
+  fr: { send:"Je confirme mon inscription", wait:"Un instant...", net:"La connexion a échoué. Vérifiez votre réseau et réessayez.", ok:"Bravo {n} ! La masterclass a lieu en ligne le 20 décembre. L'heure et le lien vous seront envoyés par e-mail." },
+  ar: { send:"تأكيد التسجيل", wait:"لحظة من فضلك...", net:"فشل الاتصال. تحقق من الإنترنت وأعد المحاولة.", ok:"أحسنت {n}! ستُقام الماستر كلاس عن بُعد يوم 20 ديسمبر، وسنرسل لك التوقيت والرابط عبر البريد الإلكتروني." },
+  en: { send:"Confirm my registration", wait:"One moment...", net:"Connection failed. Check your network and try again.", ok:"Well done {n}! The masterclass takes place online on December 20. We will email you the time and the link." }
+};
+let lang = "fr", T = MSG.fr, dernier = "";
+// garder les valeurs envoyées au tableau en français
+document.querySelectorAll("#etudes option, #source option").forEach(o => o.value = o.value && o.text);
+function setLang(l){
+  lang = MSG[l] ? l : "fr"; T = MSG[lang];
+  const col = { fr:2, ar:3, en:4 }[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  ROWS.forEach(r => {
+    const el = document.querySelectorAll(r[0])[r[1] === "p" ? 0 : +r[1]];
+    if (r[1] === "p") el.placeholder = r[col];
+    else if (el.matches(".radios label")) el.lastChild.textContent = " " + r[col];
+    else el.textContent = r[col];
+  });
+  if (HEURE) document.querySelector(".banner-date").textContent = DATE_JOUR.split("-").reverse().join("/") + " · " + HEURE;
+  if (dernier) $("okp").textContent = T.ok.replace("{n}", dernier);
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+}
+document.querySelectorAll(".langs button").forEach(b => b.onclick = () => setLang(b.dataset.l));
+let saved; try { saved = localStorage.getItem("lang"); } catch (e) {}
+setLang(saved || navigator.language.slice(0, 2));
+
+/* apparition au défilement */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vu"); io.unobserve(e.target); } }), { threshold: .12 });
+$("go").addEventListener("click", () => document.querySelectorAll(".form-section").forEach(x => io.observe(x)));
+/* barre de progression */
+function progres(){
+  const req = [...f.elements].filter(e => e.required);
+  const noms = [...new Set(req.map(e => e.name))];
+  const bons = noms.filter(n => req.filter(e => e.name === n).every(e => e.checkValidity())).length;
+  const p = Math.round(bons / noms.length * 100);
+  $("bar").style.width = p + "%"; $("pct").textContent = p + "%";
+}
+["input", "change", "reset"].forEach(t => f.addEventListener(t, () => setTimeout(progres)));
+function confettis(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let i = 0; i < 70; i++) {
+    const c = document.createElement("i");
+    c.className = "conf";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = ["#e11d64", "#ffc83d", "#b56cf0", "#fff"][i % 4];
+    document.body.append(c);
+    c.animate([{ transform: "none" }, { transform: `translate(${Math.random() * 160 - 80}px,105vh) rotate(${Math.random() * 900}deg)` }],
+      { duration: 1800 + Math.random() * 1600, delay: Math.random() * 500, fill: "forwards" }).onfinish = () => c.remove();
+  }
+}
 </script>
 </body>
 </html>
